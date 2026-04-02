@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<body>
+<nav th:fragment="sidebar(activePage)" class="sidebar">
+    <div class="brand">
+        <div class="d-flex align-items-center gap-2">
+            <div style="width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;">
+                <i class="fas fa-graduation-cap text-white"></i>
+            </div>
+            <div><h5 class="mb-0 text-white fw-bold" style="font-size:1rem;">FeeMS</h5><small class="text-white-50" style="font-size:0.72rem;">Management System</small></div>
+        </div>
+    </div>
+    <nav class="mt-2">
+        <div class="nav-section">Main</div>
+        <a th:href="@{/dashboard}" th:class="${activePage == 'dashboard'} ? 'nav-link active' : 'nav-link'"><i class="fas fa-tachometer-alt fa-fw"></i> Dashboard</a>
+        <div class="nav-section">Students</div>
+        <a th:href="@{/students}" th:class="${activePage == 'students'} ? 'nav-link active' : 'nav-link'"><i class="fas fa-users fa-fw"></i> All Students</a>
+        <a th:href="@{/students/new}" th:class="${activePage == 'new-student'} ? 'nav-link active' : 'nav-link'"><i class="fas fa-user-plus fa-fw"></i> Add Student</a>
+        <div class="nav-section">Fees</div>
+        <a th:href="@{/fees/structures}" th:class="${activePage == 'fee-structures'} ? 'nav-link active' : 'nav-link'"><i class="fas fa-layer-group fa-fw"></i> Fee Structures</a>
+        <a th:href="@{/fees/records}" th:class="${activePage == 'fee-records'} ? 'nav-link active' : 'nav-link'"><i class="fas fa-file-invoice-dollar fa-fw"></i> Fee Records</a>
+        <a th:href="@{/fees/payments}" th:class="${activePage == 'payments'} ? 'nav-link active' : 'nav-link'"><i class="fas fa-credit-card fa-fw"></i> All Payments</a>
+        <a th:href="@{/fees/payments/new}" th:class="${activePage == 'new-payment'} ? 'nav-link active' : 'nav-link'"><i class="fas fa-plus-circle fa-fw"></i> Record Payment</a>
+    </nav>
+</nav>
+
+<div th:fragment="topbar(pageTitle)">
+    <div class="topbar">
+        <div><h6 class="mb-0 fw-semibold" th:text="${pageTitle}">Page</h6></div>
+        <div class="d-flex align-items-center gap-3">
+            <span class="text-muted small"><i class="fas fa-user-circle me-1"></i><span sec:authentication="name">User</span></span>
+            <form th:action="@{/logout}" method="post" class="mb-0">
+                <button class="btn btn-sm btn-outline-danger"><i class="fas fa-sign-out-alt"></i> Logout</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div th:fragment="alerts">
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show" role="alert">
+        <i class="fas fa-check-circle me-2"></i><span th:text="${success}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+    <div th:if="${error}" class="alert alert-danger alert-dismissible fade show" role="alert">
+        <i class="fas fa-exclamation-circle me-2"></i><span th:text="${error}"></span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+</div>
+</body>
+</html>

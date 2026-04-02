@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><title>Fee Structures - FeeMS</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<style>body{background:#f0f2f5;font-family:'Segoe UI',sans-serif;}.sidebar{width:250px;min-height:100vh;background:linear-gradient(180deg,#1a2680 0%,#2d3e91 100%);position:fixed;left:0;top:0;z-index:100;}.sidebar .brand{padding:20px;border-bottom:1px solid rgba(255,255,255,0.1);}.nav-section{color:rgba(255,255,255,0.4);font-size:.7rem;text-transform:uppercase;letter-spacing:1px;padding:12px 20px 4px;}.sidebar .nav-link{color:rgba(255,255,255,0.8);padding:10px 20px;display:flex;align-items:center;gap:10px;font-size:.88rem;transition:all .2s;border-left:3px solid transparent;}.sidebar .nav-link:hover,.sidebar .nav-link.active{color:#fff;background:rgba(255,255,255,0.15);border-left:3px solid #fff;}.main-content{margin-left:250px;padding:20px;}.topbar{background:#fff;padding:12px 20px;border-radius:12px;margin-bottom:20px;box-shadow:0 2px 8px rgba(0,0,0,.05);display:flex;justify-content:space-between;align-items:center;}.card{border:none;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,.05);}.card-header{background:#fff;border-bottom:1px solid #f0f0f0;border-radius:12px 12px 0 0!important;padding:15px 20px;font-weight:600;}.btn-primary{background:#2d3e91;border-color:#2d3e91;}.btn-primary:hover{background:#1a2680;}.table thead th{background:#f8f9fa;font-weight:600;font-size:.83rem;color:#495057;}</style>
+</head>
+<body>
+<div class="sidebar">
+  <div class="brand"><div class="d-flex align-items-center gap-2"><div style="width:36px;height:36px;background:rgba(255,255,255,0.2);border-radius:8px;display:flex;align-items:center;justify-content:center;"><i class="fas fa-graduation-cap text-white"></i></div><div><div class="text-white fw-bold" style="font-size:.95rem;">FeeMS</div><div class="text-white-50" style="font-size:.72rem;">Management System</div></div></div></div>
+  <div class="nav-section">Main</div><a href="/dashboard" class="nav-link"><i class="fas fa-tachometer-alt fa-fw"></i> Dashboard</a>
+  <div class="nav-section">Students</div><a href="/students" class="nav-link"><i class="fas fa-users fa-fw"></i> All Students</a><a href="/students/new" class="nav-link"><i class="fas fa-user-plus fa-fw"></i> Add Student</a>
+  <div class="nav-section">Fees</div>
+  <a href="/fees/structures" class="nav-link active"><i class="fas fa-layer-group fa-fw"></i> Fee Structures</a>
+  <a href="/fees/records" class="nav-link"><i class="fas fa-file-invoice-dollar fa-fw"></i> Fee Records</a>
+  <a href="/fees/payments" class="nav-link"><i class="fas fa-credit-card fa-fw"></i> All Payments</a>
+  <a href="/fees/payments/new" class="nav-link"><i class="fas fa-plus-circle fa-fw"></i> Record Payment</a>
+</div>
+<div class="main-content">
+  <div class="topbar"><div><h6 class="mb-0 fw-semibold">Fee Structures</h6></div>
+    <div class="d-flex align-items-center gap-3"><span class="text-muted small"><i class="fas fa-user-circle me-1"></i><span sec:authentication="name">User</span></span>
+      <form th:action="@{/logout}" method="post" class="mb-0"><button class="btn btn-sm btn-outline-danger"><i class="fas fa-sign-out-alt"></i> Logout</button></form>
+    </div>
+  </div>
+  <div th:if="${success}" class="alert alert-success alert-dismissible fade show"><i class="fas fa-check-circle me-2"></i><span th:text="${success}"></span><button type="button" class="btn-close" data-bs-dismiss="alert"></button></div>
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span><i class="fas fa-layer-group me-2 text-warning"></i>Fee Structures (<span th:text="${#lists.size(structures)}">0</span>)</span>
+      <a href="/fees/structures/new" class="btn btn-sm btn-primary"><i class="fas fa-plus me-1"></i>Add Structure</a>
+    </div>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead><tr><th>Name</th><th>Course</th><th>Year</th><th>Tuition</th><th>Exam</th><th>Library</th><th>Lab</th><th>Sports</th><th>Other</th><th class="table-primary">Total</th><th>Actions</th></tr></thead>
+          <tbody>
+          <tr th:each="s : ${structures}">
+            <td class="fw-semibold small" th:text="${s.feeName}"></td>
+            <td><span class="badge bg-light text-dark border" th:text="${s.course}"></span></td>
+            <td class="text-center small" th:text="${s.academicYear}"></td>
+            <td class="small">&#8377;<span th:text="${#numbers.formatDecimal(s.tuitionFee, 0, 'COMMA', 0, 'POINT')}"></span></td>
+            <td class="small">&#8377;<span th:text="${#numbers.formatDecimal(s.examFee, 0, 'COMMA', 0, 'POINT')}"></span></td>
+            <td class="small">&#8377;<span th:text="${#numbers.formatDecimal(s.libraryFee, 0, 'COMMA', 0, 'POINT')}"></span></td>
+            <td class="small">&#8377;<span th:text="${#numbers.formatDecimal(s.labFee, 0, 'COMMA', 0, 'POINT')}"></span></td>
+            <td class="small">&#8377;<span th:text="${#numbers.formatDecimal(s.sportsFee, 0, 'COMMA', 0, 'POINT')}"></span></td>
+            <td class="small">&#8377;<span th:text="${#numbers.formatDecimal(s.otherFee, 0, 'COMMA', 0, 'POINT')}"></span></td>
+            <td class="fw-bold text-primary small">&#8377;<span th:text="${#numbers.formatDecimal(s.totalFee, 0, 'COMMA', 0, 'POINT')}"></span></td>
+            <td>
+              <a th:href="@{/fees/structures/{id}/edit(id=${s.id})}" class="btn btn-sm btn-outline-warning py-0 px-2 me-1"><i class="fas fa-edit"></i></a>
+              <form th:action="@{/fees/structures/{id}/delete(id=${s.id})}" method="post" class="d-inline" onsubmit="return confirm('Delete?')">
+                <button class="btn btn-sm btn-outline-danger py-0 px-2"><i class="fas fa-trash"></i></button>
+              </form>
+            </td>
+          </tr>
+          <tr th:if="${#lists.isEmpty(structures)}"><td colspan="11" class="text-center text-muted py-3">No fee structures defined</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
